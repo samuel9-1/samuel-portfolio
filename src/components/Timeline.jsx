@@ -1,0 +1,4 @@
+import Reveal from './Reveal.jsx'
+export default function Timeline({ items, chips }) {
+  return <ol className="relative ml-2 border-l border-slate-200">{items.map((item) => <Reveal key={item.title}><li className="relative pb-8 pl-7 last:pb-0"><span className="absolute -left-[5px] top-2 h-2 w-2 rounded-full bg-accent" aria-hidden="true" /><h3 className="text-lg font-semibold text-white">{item.title}</h3><p className="text-slate-300">{item.org}</p><p className="text-sm text-slate-500">{item.period}</p>{chips ? <ul className="mt-4 flex flex-wrap gap-2">{item.points.map((point) => <li key={point} className="border-b border-slate-200 py-1 text-sm text-slate-500">{point}</li>)}</ul> : <ul className="mt-3 list-disc space-y-1 pl-5 text-slate-400">{item.points.map((point) => <li key={point}>{point}</li>)}</ul>}</li></Reveal>)}</ol>
+}
